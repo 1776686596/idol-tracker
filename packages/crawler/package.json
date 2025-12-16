@@ -1,0 +1,19 @@
+{
+  "name": "@idol-tracker/crawler",
+  "version": "0.1.0",
+  "private": true,
+  "description": "微博爬虫服务",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "axios": "^1.12.0",
+    "node-fetch": "^2.6.7",
+    "nodemailer": "^6.10.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

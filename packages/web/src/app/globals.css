@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-fan-50 text-slate-900 min-h-screen selection:bg-fan-200;
+    background-image:
+      radial-gradient(at 0% 0%, hsla(322, 90%, 96%, 1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(260, 90%, 96%, 1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(322, 90%, 96%, 1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(260, 90%, 96%, 1) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float,
+    .animate-float-delayed,
+    .animate-sparkle,
+    .animate-fade-in-up,
+    .animate-gradient,
+    .animate-spin,
+    .animate-pulse-glow {
+      animation: none !important;
+    }
+
+    body {
+      background-attachment: scroll;
+    }
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/60 shadow-xl shadow-fan-500/5;
+  }
+
+  .glass-btn-primary {
+    @apply bg-gradient-to-r from-fan-500 to-violet-500 text-white shadow-lg shadow-fan-500/30 hover:shadow-fan-500/50 hover:scale-[1.02] active:scale-95 transition-all duration-300;
+  }
+
+  .glass-btn-secondary {
+    @apply bg-white/70 backdrop-blur-md text-slate-800 border border-white/80 hover:bg-white/90 hover:scale-[1.02] active:scale-95 transition-all duration-300;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-fan-600 via-violet-600 to-fan-600 bg-300% animate-gradient;
+  }
+}

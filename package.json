@@ -1,0 +1,29 @@
+{
+  "name": "idol-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "追星神器 - 偶像动态聚合、推送提醒工具",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:all",
+    "dev:all": "concurrently --kill-others --names \"WEB,ADMIN,SERVER\" --prefix-colors \"blue,magenta,green\" \"npm run dev:web\" \"npm run dev:admin\" \"npm run dev:server\"",
+    "dev:web": "npm run dev --workspace=packages/web",
+    "dev:server": "npm run dev --workspace=packages/server",
+    "dev:admin": "npm run dev --workspace=packages/admin",
+    "dev:crawler": "npm run dev --workspace=packages/crawler",
+    "build": "npm run build --workspaces",
+    "start": "npm run start --workspace=packages/server",
+    "lint": "npm run lint --workspaces",
+    "create-admin": "npm run create-admin --workspace=packages/server"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
